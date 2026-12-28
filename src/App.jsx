@@ -27,7 +27,7 @@ export default function App() {
   )
 
   return (
-    <div className="app-layout">
+    <div className="relative h-screen w-screen">
       <SearchBox
         query={query}
         results={results}

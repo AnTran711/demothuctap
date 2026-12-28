@@ -1,6 +1,5 @@
 import { getFeatureKey } from '../../utils/geo.js'
 import { SearchResultItem } from './SearchResultItem.jsx'
-import './SearchBox.css'
 
 export function SearchBox({
   query,
@@ -10,21 +9,21 @@ export function SearchBox({
   onSelectPlace,
 }) {
   return (
-    <div className="search-box">
+    <div className="absolute top-4 left-4 z-10 w-[340px]">
       <input
         type="text"
-        className="search-box__input"
+        className="box-border w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-[15px] shadow-search"
         value={query}
         onChange={(e) => onQueryChange(e.target.value)}
         placeholder="Nhập địa điểm cần tìm..."
       />
 
       {isSearching && (
-        <div className="search-box__status">Đang tìm kiếm...</div>
+        <div className="bg-surface p-2.5 text-[13px]">Đang tìm kiếm...</div>
       )}
 
       {results.length > 0 && (
-        <ul className="search-box__results">
+        <ul className="mt-1 list-none overflow-hidden rounded-lg bg-surface p-0 shadow-dropdown">
           {results.map((item, idx) => (
             <SearchResultItem
               key={getFeatureKey(item, idx)}
